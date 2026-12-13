@@ -10,7 +10,7 @@ Use Python 3.11 and one NVIDIA GPU for paper runs. For CUDA 12.6 wheels, follow 
 python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install torch==2.7.1 torchvision==0.22.1 --index-url https://download.pytorch.org/whl/cu126
-python -m pip install -e .
+python -m pip install -r requirements.txt
 ```
 
 Use your existing [The Well active matter data](https://huggingface.co/datasets/polymathic-ai/active_matter), or download it with the Hugging Face CLI.
@@ -41,12 +41,12 @@ python prepare_cache.py --data-dir "$data" --cache-root .cache/frames
 
 ## Score
 
-Export clean embeddings from the reported checkpoint, then run the course scorer.
+Use `runs/winner/epoch-30.ckpt` from training, or download the [reported winner checkpoint](https://drive.google.com/file/d/1zly0XLpin6E2LOzpy59vXkPFQsSwtt6k/view?usp=sharing) to that path. The command below loads the frozen encoder, exports clean embeddings, and runs the course scorer on validation and test.
 
 ```bash
-python export_embeddings.py runs/winner/epoch-30.ckpt --data "$data" --output runs/winner/embeddings.npz
-python score.py --data "$data" runs/winner/embeddings.npz
-python score.py --test --data "$data" runs/winner/embeddings.npz
+python export_embeddings.py runs/winner/epoch-30.ckpt --data "$data" --output runs/winner/embeddings.npz --score
 ```
 
-The first scoring command reports validation MSE. The second reports test MSE. Baseline code attribution is recorded in [PROVENANCE.json](PROVENANCE.json).
+Add `--device cpu` for CPU inference.
+
+The [environment file](ENV.md) and [baseline diff](baseline.diff) accompany the code. Baseline attribution is recorded in [PROVENANCE.json](PROVENANCE.json).

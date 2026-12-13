@@ -2,6 +2,8 @@
 
 import argparse
 from pathlib import Path
+import subprocess
+import sys
 from tempfile import TemporaryDirectory
 
 import numpy as np
@@ -70,6 +72,7 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--batch-size", type=int, default=8)
     parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--score", action="store_true", help="Run the course validation and test scorer after export")
     parser.add_argument("--device", choices=("cuda", "cpu"), default="cuda" if torch.cuda.is_available() else "cpu")
     args = parser.parse_args()
     if args.batch_size < 1 or args.workers < 0:
@@ -104,6 +107,10 @@ def main():
         score.load(temporary, data["path"])
         temporary.replace(args.output)
     print(args.output)
+    if args.score:
+        command = [sys.executable, str(Path(score.__file__).resolve()), "--data", data["path"], str(args.output)]
+        subprocess.run(command, check=True)
+        subprocess.run([*command, "--test"], check=True)
 
 
 if __name__ == "__main__":

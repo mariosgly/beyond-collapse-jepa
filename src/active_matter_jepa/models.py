@@ -3,7 +3,6 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 from torch.utils.checkpoint import checkpoint
-from timm.models.layers import DropPath
 from .encoder_execution import chunk_inference
 
 # B = batch size, C = channels at the current layer, T = frames, H/W = height/width.
@@ -45,7 +44,11 @@ class ResidualBlock(nn.Module):
         self.pwconv2 = nn.Linear(4 * embed_dim, embed_dim)
         self.gamma = nn.Parameter(layer_scale_init_value * torch.ones((embed_dim)), 
                                     requires_grad=True) if layer_scale_init_value > 0 else None
-        self.drop_path = DropPath(drop_path) if drop_path > 0. else nn.Identity()
+        self.drop_path = nn.Identity()
+        if drop_path > 0:
+            from timm.models.layers import DropPath
+
+            self.drop_path = DropPath(drop_path)
 
     def forward(self, x):
         input = x  # (B, C, *S), saved for the residual addition
