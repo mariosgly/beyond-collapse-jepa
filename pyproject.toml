@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "active-matter-jepa"
+version = "0.1.0"
+description = "Training and evaluation for Beyond Collapse: Learning Global Representations of Physical Dynamics"
+requires-python = ">=3.10"
+dependencies = [
+    "torch==2.7.1",
+    "torchvision==0.22.1",
+    "numpy==2.2.6",
+    "pytorch-lightning==2.5.5",
+    "torchmetrics==1.8.2",
+    "einops>=0.6",
+    "h5py>=3.0",
+    "timm>=0.9",
+    "scikit-learn>=1.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

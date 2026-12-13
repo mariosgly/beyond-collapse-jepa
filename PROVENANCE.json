@@ -1,0 +1,35 @@
+{
+  "upstream_url": "https://github.com/helenqu/physical-representation-learning",
+  "upstream_commit": "bb77f7b5b506ba793ca7e746e1d0e3c12f70c0db",
+  "source_sha256": {
+    "physics_jepa/data.py": "f4c0a1cddc7306affcd3d1e4a9440be1bf7d592e2c740b08fd8361a74b09364a",
+    "physics_jepa/model.py": "18bdece6100e5614073bfe3d4d595ed1c42b0622d74040f0ecd7cb803e0fc5bf",
+    "physics_jepa/utils/model_utils.py": "a14cabf11d09247c1b08bcdbdad57dfc51fdf3ae8f0dcde14c1802cfeca62bc2",
+    "configs/dataset/active_matter.yaml": "28dd8b6bd90953340ce7b6ba3bb005259bb51a9b21209569c076ad4abe79cc34",
+    "configs/model/conv_small.yaml": "9539f4ea5dd600e61a9105fee43fdda22b7ce76dbdfae2818e2b373ba3b0ee72",
+    "configs/ft/linear.yaml": "259c3476df92a1c6fd0ae12827c67580743da8891dc26ab9ecaefd34b8b3a895"
+  },
+  "course_config_sha256": "2423dcde37e0a29fab86f4d4d5963eb5f99f50ebe05cdb029c75f69701ccfa48",
+  "extraction": {
+    "src/active_matter_jepa/data.py": [
+      "physics_jepa/data.py:WellDatasetForJEPA"
+    ],
+    "src/active_matter_jepa/models.py": [
+      "physics_jepa/utils/model_utils.py:LayerNorm",
+      "physics_jepa/utils/model_utils.py:ResidualBlock",
+      "physics_jepa/utils/model_utils.py:ConvEncoder",
+      "physics_jepa/utils/model_utils.py:ConvPredictor"
+    ],
+    "src/active_matter_jepa/losses.py": [
+      "physics_jepa/model.py:vicreg_loss_3d",
+      "physics_jepa/model.py:vicreg_loss",
+      "physics_jepa/model.py:BCS"
+    ]
+  },
+  "changes": [
+    "Paper reproduction copy of d3a9bf2. The baseline encoder and predictor originate in the upstream project.",
+    "This copy provides the paper's encoders, readouts, objectives, local training, and frozen embedding export.",
+    "The course score.py is included unchanged."
+  ],
+  "license": "No license file was present in the supplied baseline checkout. Original authorship is retained; no replacement license has been assigned."
+}
